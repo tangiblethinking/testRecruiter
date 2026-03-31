@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cambridge Recruiter Call — Christopher Kenreigh</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2e45;
+    --navy-light: #243d57;
+    --gold: #c9973a;
+    --gold-light: #e8b86d;
+    --gold-pale: rgba(201,151,58,0.12);
+    --teal: #2eb8a8;
+    --teal-pale: rgba(46,184,168,0.1);
+    --white: #f5f0e8;
+    --white-dim: rgba(245,240,232,0.7);
+    --white-muted: rgba(245,240,232,0.4);
+    --red: #e05252;
+    --green: #4caf82;
+    --rule: rgba(201,151,58,0.2);
+    --sidebar-w: 240px;
+    --nav-h: 56px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── STICKY TOP NAV ── */
+  #topnav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(13,27,42,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 1000;
+  }
+  #topnav .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--gold);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  #topnav .brand span {
+    color: var(--white-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    display: block;
+    letter-spacing: 0.5px;
+  }
+  #topnav nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  #topnav nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--white-muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  #topnav nav a:hover {
+    color: var(--gold);
+    border-color: var(--rule);
+    background: var(--gold-pale);
+  }
+  #topnav nav a.active {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    overflow-y: auto;
+    border-right: 1px solid var(--rule);
+    padding: 24px 0;
+    background: var(--navy);
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-track { background: transparent; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+
+  .sidebar-section {
+    margin-bottom: 28px;
+  }
+  .sidebar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0 20px 8px;
+    display: block;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 8px;
+  }
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 20px;
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover {
+    color: var(--white);
+    background: var(--gold-pale);
+    border-left-color: var(--gold);
+  }
+  .sidebar-link .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--white-muted);
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .sidebar-link:hover .dot { background: var(--gold); }
+  .sidebar-link.alert .dot { background: var(--red); }
+  .sidebar-link.success .dot { background: var(--green); }
+  .sidebar-link.info .dot { background: var(--teal); }
+
+  /* status bar */
+  .status-bar {
+    margin: 0 16px 24px;
+    padding: 12px 14px;
+    background: var(--gold-pale);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .status-bar .status-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .status-bar .status-item {
+    font-size: 11px;
+    color: var(--white-dim);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .status-bar .status-item strong { color: var(--white); }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    padding: 40px 48px 80px;
+    max-width: 860px;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-bottom: 64px;
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    padding: 4px 8px;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--white-muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--navy-mid);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(201,151,58,0.4); }
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .card-q {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .card-a {
+    font-size: 13px;
+    color: var(--white-dim);
+    line-height: 1.7;
+    font-style: italic;
+    border-left: 3px solid var(--gold);
+    padding-left: 14px;
+  }
+  .card-a em {
+    font-style: normal;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+  .card-note {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--teal);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .card-note::before { content: '→'; flex-shrink: 0; margin-top: 1px; }
+
+  /* badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+  .badge-green { background: rgba(76,175,130,0.15); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+  .badge-red { background: rgba(224,82,82,0.15); color: var(--red); border: 1px solid rgba(224,82,82,0.3); }
+  .badge-gold { background: var(--gold-pale); color: var(--gold); border: 1px solid var(--rule); }
+  .badge-teal { background: var(--teal-pale); color: var(--teal); border: 1px solid rgba(46,184,168,0.3); }
+
+  /* ── ALIGNMENT TABLE ── */
+  .align-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .align-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .align-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--white-dim);
+    border-bottom: 1px solid rgba(201,151,58,0.08);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .align-table tr:hover td { background: var(--gold-pale); color: var(--white); }
+  .score { font-weight: 700; font-size: 13px; }
+  .score.ten { color: var(--green); }
+  .score.high { color: var(--gold); }
+  .score.mid { color: var(--teal); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--teal));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--navy);
+  }
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .timeline-heading {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .timeline-body {
+    font-size: 13px;
+    color: var(--white-dim);
+    line-height: 1.7;
+  }
+  .timeline-body .quote {
+    font-style: italic;
+    border-left: 3px solid var(--teal);
+    padding-left: 14px;
+    color: var(--white-dim);
+    margin-top: 8px;
+  }
+  .timeline-body .quote em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  /* ── KEY PHRASES ── */
+  .phrase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .phrase-item {
+    background: var(--navy-light);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--white-dim);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .phrase-item .phrase-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .phrase-item strong { color: var(--white); display: block; margin-bottom: 2px; font-size: 12px; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; }
+  .alert-gold { background: var(--gold-pale); border: 1px solid var(--rule); color: var(--white-dim); }
+  .alert-gold strong { color: var(--gold); }
+  .alert-teal { background: var(--teal-pale); border: 1px solid rgba(46,184,168,0.3); color: var(--white-dim); }
+  .alert-teal strong { color: var(--teal); }
+  .alert-red { background: rgba(224,82,82,0.08); border: 1px solid rgba(224,82,82,0.25); color: var(--white-dim); }
+  .alert-red strong { color: var(--red); }
+
+  /* ── SALARY BLOCK ── */
+  .salary-bar {
+    background: var(--navy-mid);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .salary-range {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .salary-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+  }
+  .salary-label { font-size: 11px; color: var(--white-muted); }
+  .salary-track {
+    height: 6px;
+    background: var(--navy-light);
+    border-radius: 3px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .salary-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--teal), var(--gold));
+    width: 75%;
+  }
+  .salary-target {
+    position: absolute;
+    right: 0; top: -4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--navy-mid);
+  }
+  .salary-markers {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--white-muted);
+  }
+  .salary-target-label {
+    font-size: 12px;
+    color: var(--gold-light);
+    margin-top: 8px;
+  }
+  .salary-target-label strong { font-weight: 600; }
+
+  /* ── COMPANY SNAPSHOT ── */
+  .snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .snapshot-item {
+    background: var(--navy-mid);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .snapshot-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+  .snapshot-label {
+    font-size: 10px;
+    color: var(--white-muted);
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── QUESTIONS TO ASK ── */
+  .q-item {
+    background: var(--navy-mid);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+    cursor: default;
+  }
+  .q-item:hover { border-color: var(--teal); }
+  .q-item-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .q-item-text {
+    font-size: 13px;
+    color: var(--white);
+    font-weight: 500;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .q-item-why {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--white-muted);
+  }
+  .q-item-why strong { color: var(--teal); }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(201,151,58,0.08);
+    font-size: 13px;
+    color: var(--white-dim);
+    line-height: 1.5;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--rule);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .check-box:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .check-box.checked { background: var(--green); border-color: var(--green); color: white; }
+  .checklist li strong { color: var(--white); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 32px 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 32px 0 40px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 48px;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .hero-role {
+    font-size: 16px;
+    color: var(--gold-light);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--white-muted);
+  }
+  .hero-meta a { color: var(--teal); text-decoration: none; }
+  .hero-meta a:hover { color: var(--gold); }
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* scrollbar for main */
+  main::-webkit-scrollbar { width: 6px; }
+  main::-webkit-scrollbar-track { background: transparent; }
+  main::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    #sidebar { display: none; }
+    main { padding: 24px 20px 60px; }
+    .snapshot-grid { grid-template-columns: 1fr 1fr; }
+    .phrase-grid { grid-template-columns: 1fr; }
+    #topnav nav a { font-size: 9px; padding: 4px 7px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ── -->
+<header id="topnav">
+  <div class="brand">
+    Christopher Kenreigh
+    <span>Cambridge Investment Research · Senior Product Designer</span>
+  </div>
+  <nav>
+    <a href="#company">Company</a>
+    <a href="#alignment">Alignment</a>
+    <a href="#answers">My Answers</a>
+    <a href="#ask">Ask Them</a>
+    <a href="#days">30/90/180</a>
+    <a href="#salary">Salary</a>
+    <a href="#reminders">Reminders</a>
+  </nav>
+</header>
+
+<!-- ── LAYOUT ── -->
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside id="sidebar">
+    <div class="status-bar">
+      <div class="status-label">Call Status</div>
+      <div class="status-item">📍 <strong>Phoenix, AZ</strong></div>
+      <div class="status-item">🏢 <strong>Cambridge Investment Research</strong></div>
+      <div class="status-item">💼 <strong>Senior Product Designer</strong></div>
+      <div class="status-item">🎯 <strong>R-2025-72</strong></div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">Navigate</span>
+      <a class="sidebar-link success" href="#company"><span class="dot"></span>Company Overview</a>
+      <a class="sidebar-link success" href="#jd"><span class="dot"></span>Job Description</a>
+      <a class="sidebar-link success" href="#alignment"><span class="dot"></span>Resume Alignment</a>
+      <a class="sidebar-link alert" href="#gaps"><span class="dot"></span>Gaps to Bridge</a>
+      <a class="sidebar-link" href="#answers"><span class="dot"></span>My Answers</a>
+      <a class="sidebar-link info" href="#ask"><span class="dot"></span>Questions to Ask</a>
+      <a class="sidebar-link info" href="#days"><span class="dot"></span>30 / 90 / 180 Days</a>
+      <a class="sidebar-link" href="#salary"><span class="dot"></span>Salary Answer</a>
+      <a class="sidebar-link" href="#reminders"><span class="dot"></span>Top Reminders</a>
+      <a class="sidebar-link" href="#checklist"><span class="dot"></span>Live Checklist</a>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">Key Numbers</span>
+      <a class="sidebar-link" href="#alignment"><span class="dot success" style="background:var(--green)"></span>60–90% DS reuse</a>
+      <a class="sidebar-link" href="#alignment"><span class="dot success" style="background:var(--green)"></span>$370K saved</a>
+      <a class="sidebar-link" href="#alignment"><span class="dot success" style="background:var(--green)"></span>−17% → +2% margin</a>
+      <a class="sidebar-link" href="#alignment"><span class="dot success" style="background:var(--green)"></span>43% abandonment cut</a>
+      <a class="sidebar-link" href="#alignment"><span class="dot success" style="background:var(--green)"></span>35% sprint velocity ↑</a>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">Links</span>
+      <a class="sidebar-link" href="https://www.linkedin.com/in/kenreigh/" target="_blank"><span class="dot" style="background:var(--teal)"></span>LinkedIn</a>
+      <a class="sidebar-link" href="https://www.uxapex.com/portfolioa13" target="_blank"><span class="dot" style="background:var(--teal)"></span>Portfolio</a>
+      <a class="sidebar-link" href="https://www.joincambridge.com" target="_blank"><span class="dot" style="background:var(--teal)"></span>Cambridge Website</a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">Recruiter Call Prep · Confidential</div>
+      <div class="hero-name">Christopher Kenreigh</div>
+      <div class="hero-role">Senior Product Designer · 15+ Years · Phoenix, AZ</div>
+      <div class="hero-meta">
+        <span>📞 480-206-2145</span>
+        <a href="https://www.linkedin.com/in/kenreigh/" target="_blank">🔗 LinkedIn</a>
+        <a href="https://www.uxapex.com/portfolioa13" target="_blank">💼 Portfolio</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge badge-green">✓ Enterprise Design Systems</span>
+        <span class="badge badge-green">✓ AI-Enabled UX</span>
+        <span class="badge badge-green">✓ Regulated Workflows</span>
+        <span class="badge badge-green">✓ WCAG Compliant</span>
+        <span class="badge badge-gold">Currently Employed</span>
+        <span class="badge badge-teal">Actively Interviewing</span>
+      </div>
+    </div>
+
+    <!-- ══ SECTION 1: COMPANY ══ -->
+    <section class="section" id="company">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <div>
+          <div class="section-title">Cambridge Investment Research</div>
+          <div class="section-sub">Know before you dial</div>
+        </div>
+      </div>
+
+      <div class="snapshot-grid">
+        <div class="snapshot-item">
+          <div class="snapshot-num">$750M</div>
+          <div class="snapshot-label">Annual Revenue</div>
+        </div>
+        <div class="snapshot-item">
+          <div class="snapshot-num">$250B+</div>
+          <div class="snapshot-label">Assets Under Advisement</div>
+        </div>
+        <div class="snapshot-item">
+          <div class="snapshot-num">~3,800</div>
+          <div class="snapshot-label">Financial Advisors</div>
+        </div>
+        <div class="snapshot-item">
+          <div class="snapshot-num">900+</div>
+          <div class="snapshot-label">Associates</div>
+        </div>
+        <div class="snapshot-item">
+          <div class="snapshot-num">1981</div>
+          <div class="snapshot-label">Founded</div>
+        </div>
+        <div class="snapshot-item">
+          <div class="snapshot-num">45 yrs</div>
+          <div class="snapshot-label">Private & Independent</div>
+        </div>
+      </div>
+
+      <div class="alert alert-gold">
+        <span class="alert-icon">🏛️</span>
+        <div><strong>Core Identity:</strong> Cambridge is one of the largest privately controlled independent broker-dealers in the US. They are NOT publicly traded — they operate with long-term stability, not quarterly pressure. Their CEO is Amy Webber, a female leader who has won multiple industry awards for culture and DEI.</div>
+      </div>
+
+      <div class="alert alert-teal">
+        <span class="alert-icon">📍</span>
+        <div><strong>Phoenix Office:</strong> Opened 2020 on the 12th &amp; 15th floors overlooking Camelback Mountain. Designed as a technology and digital hub. The role you're interviewing for is part of this deliberate tech expansion. You're in the right city at the right time.</div>
+      </div>
+
+      <div class="alert alert-gold">
+        <span class="alert-icon">🚀</span>
+        <div><strong>Why They're Hiring:</strong> Three forces converging — (1) New CTO hired from Schwab/TD Ameritrade driving digital transformation, (2) Advisor base growing rapidly through acquisitions including $11.9B AmeriFlex deal in 2025, (3) AI integration becoming a strategic priority for advisor-facing tools.</div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 2: JD ══ -->
+    <section class="section" id="jd">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <div>
+          <div class="section-title">Job Description — Decoded</div>
+          <div class="section-sub">Three pillars, in priority order</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Pillar 1 · Primary Requirement</div>
+        <div class="card-q">🏗️ Enterprise Design Systems — Ownership, Governance, Evangelism</div>
+        <div style="font-size:13px;color:var(--white-dim);line-height:1.7">"Key or primary owner responsible for evolving, maintaining, and evangelizing our enterprise design system to ensure consistency, quality, and efficiency across teams." — Token-based. Cross-platform. Governance documentation. Adoption metrics. This is the <strong style="color:var(--gold)">main job</strong>.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Pillar 2 · Core Execution</div>
+        <div class="card-q">⚙️ Complex UX/UI for Regulated Financial Workflows</div>
+        <div style="font-size:13px;color:var(--white-dim);line-height:1.7">"Highly technical, multi-stakeholder environment." Balancing usability, accessibility, and visual clarity. WCAG compliance is table stakes. Information architecture and journey mapping for advisor-facing tools that carry regulatory consequences.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Pillar 3 · Strategic Forward</div>
+        <div class="card-q">🤖 AI-Powered Experience Design</div>
+        <div style="font-size:13px;color:var(--white-dim);line-height:1.7">"Hands-on experience <em>and curiosity</em> around AI-powered experiences." Note the word curiosity — they want a designer who is leaning forward, not just listing AI on a resume. Translate emerging AI capabilities into practical, human-centered advisor solutions.</div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 3: ALIGNMENT ══ -->
+    <section class="section" id="alignment">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <div>
+          <div class="section-title">Resume Alignment</div>
+          <div class="section-sub">Your match score against the JD</div>
+        </div>
+      </div>
+
+      <table class="align-table">
+        <thead>
+          <tr>
+            <th>JD Requirement</th>
+            <th>Your Evidence</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Design System Primary Ownership</td>
+            <td>Plexus: token-based DS, 60–90% reuse, $370K saved, governance docs</td>
+            <td><span class="score ten">10/10</span></td>
+          </tr>
+          <tr>
+            <td>Design System Evangelism</td>
+            <td>Mentored 5 designers, increased sprint velocity 35%</td>
+            <td><span class="score ten">10/10</span></td>
+          </tr>
+          <tr>
+            <td>AI-Enabled Feature Design</td>
+            <td>Agentic AI persona platform: −17% → +2% margin reversal in 4 months</td>
+            <td><span class="score ten">10/10</span></td>
+          </tr>
+          <tr>
+            <td>Regulated Workflow UX</td>
+            <td>Freeport (SEC-regulated), Plexus (FTC/compliance), 43% abandonment cut</td>
+            <td><span class="score high">9/10</span></td>
+          </tr>
+          <tr>
+            <td>WCAG / Accessibility</td>
+            <td>100% WCAG-compliant regulatory redesign, ADA-compliant work at Glynlyon</td>
+            <td><span class="score ten">10/10</span></td>
+          </tr>
+          <tr>
+            <td>Multi-stakeholder / C-suite</td>
+            <td>Presented to C-suite securing 5 major platform releases (Freeport)</td>
+            <td><span class="score ten">10/10</span></td>
+          </tr>
+          <tr>
+            <td>Cross-platform (web + mobile)</td>
+            <td>MUI React DS: web, iOS, Android — Freeport. Plexus multi-product.</td>
+            <td><span class="score ten">10/10</span></td>
+          </tr>
+          <tr>
+            <td>Financial Services Domain</td>
+            <td>Freeport accounting tools (cost, labor, estimation). Not a fintech title.</td>
+            <td><span class="score mid">7/10</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert alert-gold">
+        <span class="alert-icon">⭐</span>
+        <div><strong>Overall: 9/10 alignment.</strong> Your design systems story is rare. Your AI story is extraordinary. The financial services label gap is the only real vulnerability — and it's bridgeable with the right framing.</div>
+      </div>
+    </section>
+
+    <!-- ══ GAPS ══ -->
+    <section class="section" id="gaps">
+      <div class="section-header">
+        <span class="section-num">03B</span>
+        <div>
+          <div class="section-title">Gaps — How to Bridge Them</div>
+          <div class="section-sub">Know the vulnerabilities. Have the answer ready.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Gap 1 · Domain Label</div>
+        <div class="card-q">⚠️ No financial services job title on resume</div>
+        <div class="card-a">
+          "At Freeport-McMoRan — a publicly traded company regulated under SEC requirements — I designed enterprise accounting tools covering <em>materials costing, labor estimation, and financial projection workflows</em>. These were compliance-sensitive tools where accuracy had real financial consequences. That's the same cognitive environment as financial advisor tools — high stakes, regulatory guardrails, users accountable for outputs. The domain vocabulary is new. The mindset is not."
+        </div>
+        <div class="card-note">Lead with Freeport accounting tools. That's your bridge.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Gap 2 · Employment Gap</div>
+        <div class="card-q">📅 7-month gap: Oct 2023 – May 2024</div>
+        <div class="card-a">
+          "After Freeport I took intentional time to <em>step back and be strategic</em> — I used that period to tailor my portfolio and resume specifically to roles where I could own design systems at an enterprise level. I didn't want to take the next available job. I wanted the right one. Plexus was the result of that process."
+        </div>
+        <div class="card-note">Brief, confident, forward-facing. Do not over-explain.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Gap 3 · Why Leaving</div>
+        <div class="card-q">🚪 Leaving a current role — how to frame it</div>
+        <div class="card-a">
+          "Plexus has been a strong experience — I'm proud of the outcomes I've driven there. The reason I'm exploring is straightforward: I've reached a point where my strategic recommendations consistently align with director-level stakeholders, but the organizational structure doesn't provide the <em>authority to match the accountability</em>. I thrive when ownership is clear. Cambridge's posting describes exactly that kind of ownership, and that's what made it stand out."
+        </div>
+        <div class="card-note">Never say "inconsistent culture." Reframe as scope mismatch. You're leaving toward something, not away from something.</div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 4: ANSWERS ══ -->
+    <section class="section" id="answers">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <div>
+          <div class="section-title">My Prepared Answers</div>
+          <div class="section-sub">Recruiter questions — your scripted responses</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Opening Question</div>
+        <div class="card-q">"Tell me about yourself."</div>
+        <div class="card-a">
+          "I'm a Senior Product Designer with 15 years of experience <em>owning enterprise design systems</em> and translating complex regulated workflows into scalable, human-centered digital experiences. At Plexus, I built a token-based design system with <em>60 to 90 percent org-wide reuse</em> and over <em>$370,000 in saved redundancy</em>. Alongside that, I led the design of an agentic AI platform that reversed a <em>negative 17 percent operating margin to positive 2 percent in four months</em>. Before that, at Freeport-McMoRan, I designed enterprise regulated tools in a deeply technical, multi-stakeholder environment — that's where my regulated workflow foundation was built. What draws me to Cambridge is the combination of design system ownership at scale, a regulated domain where my approach is directly applicable, and a company that's clearly making AI a meaningful part of the advisor experience. That intersection is exactly where I do my best work."
+        </div>
+        <div class="card-note">Keep this to 90 seconds. Hit the numbers. End on Cambridge specifically.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Differentiator Question</div>
+        <div class="card-q">"Walk me through your design systems experience."</div>
+        <div class="card-a">
+          "At Plexus I inherited a fragmented environment where each product team built its own components. I audited what existed versus what was actually in production, built a <em>token-based architecture</em> from the ground up, established a <em>governance model</em> with versioning and contribution guidelines, and evangelized adoption across engineering and product. Result: <em>60–90% org-wide reuse, $370K saved</em>. At Freeport I built an MUI React system across web, iOS, and Android. At Siemens I unified systems across four product initiatives in a regulated industrial environment. The through-line: I don't just build design systems — I build the <em>governance and adoption culture</em> around them. A design system nobody uses is just a Figma file."
+        </div>
+        <div class="card-note">That last line is memorable. Use it exactly.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Strongest Differentiator</div>
+        <div class="card-q">"Tell me about your AI experience."</div>
+        <div class="card-a">
+          "At Plexus I designed an <em>agentic AI persona platform</em> operating on live business intelligence data — an AI-driven workflow layer giving users intelligent, context-aware guidance through complex operational decisions. The outcome was a reversal from <em>negative 17 percent to positive 2 percent operating margin in four months</em>. My role was end-to-end: defining the AI interaction model, designing the persona and conversation flows, working with engineering on data integration, and running usability testing to ensure AI responses were trustworthy and actionable. What I've learned is that designing for AI requires an added layer of responsible design thinking — how do you make AI outputs feel reliable in a regulated environment where a wrong answer has real consequences? That question is directly relevant to what Cambridge is building for financial advisors, and it's one I find genuinely compelling."
+        </div>
+        <div class="card-note">Connect your AI work to their financial advisor context explicitly. That pivot is the move.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Culture Fit Question</div>
+        <div class="card-q">"Why Cambridge? What attracts you to this role?"</div>
+        <div class="card-a">
+          "A few things genuinely stand out. The <em>Phoenix office</em> — I'm here, I want to be part of something building in this city long-term. The <em>design system ownership</em> — this role is structured the way senior design roles should be: primary ownership, governance responsibility, cross-team evangelism. That's not always how companies define this level. Cambridge's position as a <em>privately controlled independent firm</em> matters — in an industry where broker-dealers are being consolidated, that stability signals something real about values. And the <em>AI direction</em> — the fact that this role explicitly asks for someone who can translate AI into human-centered advisor experiences is exactly the intersection I've been building toward. I've done this in production. I want to do it in a domain where the impact is even more meaningful."
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Weakness Question</div>
+        <div class="card-q">"What's your biggest area for growth?"</div>
+        <div class="card-a">
+          "I move fast and have strong conviction about design direction — usually an asset. But in environments where buy-in needs to be built more slowly, I've had to consciously <em>develop patience for that process</em>. I've gotten much better at it by investing more time early in the listening and discovery phase, so by the time I bring a recommendation, stakeholders feel like they co-created it rather than received it. That shift has made my ideas land more consistently. It's still something I actively work on."
+        </div>
+        <div class="card-note">Honest, relevant, shows growth action. Never say "I work too hard."</div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 5: ASK THEM ══ -->
+    <section class="section" id="ask">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <div>
+          <div class="section-title">Questions to Ask the Recruiter</div>
+          <div class="section-sub">Pick 3–4 max. Sequenced by impact.</div>
+        </div>
+      </div>
+
+      <div class="alert alert-teal">
+        <span class="alert-icon">💡</span>
+        <div><strong>Strategy:</strong> Your questions signal who you are as much as your answers. Lead with design system maturity — it shows you're already thinking like an owner, not a candidate.</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-item-tag">Design Systems · Ask This First</div>
+        <div class="q-item-text">"Where would you describe the current enterprise design system in its maturity — early foundation, actively evolving, or in need of a significant overhaul? I ask because the approach I'd bring differs meaningfully depending on where you are."</div>
+        <div class="q-item-why"><strong>Why:</strong> Signals you've owned systems at every stage. Gets critical intelligence before the HM interview.</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-item-tag">Team Structure</div>
+        <div class="q-item-text">"Does this role sit within a dedicated design organization, or embedded directly within product or technology? And how many designers are currently on the team in Phoenix?"</div>
+        <div class="q-item-why"><strong>Why:</strong> Tells you whether you're building a design practice or joining one. Signals you care about design's organizational structure.</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-item-tag">AI Direction</div>
+        <div class="q-item-text">"The JD mentions translating AI capabilities into human-centered solutions — is Cambridge currently piloting specific AI features in advisor-facing tools, or is this role partly responsible for helping define what that looks like?"</div>
+        <div class="q-item-why"><strong>Why:</strong> Shows deep JD reading. Connects to your strongest differentiator. Gets intelligence on how far along their AI thinking is.</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-item-tag">Performance & Success</div>
+        <div class="q-item-text">"How does Cambridge measure success for this role — design system adoption, product velocity, advisor satisfaction scores? I want to understand what winning looks like at the 6-month mark."</div>
+        <div class="q-item-why"><strong>Why:</strong> Outcome-driven mindset. Directly mirrors your 30/90/180 framing.</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-item-tag">Phoenix Culture</div>
+        <div class="q-item-text">"The Phoenix office opened in 2020 as a tech and digital hub — how would you describe the culture there compared to Fairfield? Mostly collaborative in-office, or more independent work?"</div>
+        <div class="q-item-why"><strong>Why:</strong> Shows you've done research. Signals genuine interest in your actual daily environment.</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-item-tag">Growth Path</div>
+        <div class="q-item-text">"For someone who excels in this role — what does the career path look like? Is there a design leadership track, or does growth move toward principal or staff designer levels?"</div>
+        <div class="q-item-why"><strong>Why:</strong> Signals longevity and ambition. Companies want hires who are thinking about staying.</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-item-tag">Close Strong · Always Ask This</div>
+        <div class="q-item-text">"Based on our conversation today, is there anything about my background you'd want me to speak to further — or any gap I could address?"</div>
+        <div class="q-item-why"><strong>Why:</strong> Gives the recruiter permission to voice an objection in the room where you can respond, not as a silent rejection reason.</div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 6: 30/90/180 ══ -->
+    <section class="section" id="days">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <div>
+          <div class="section-title">30 / 90 / 180 Day Plan</div>
+          <div class="section-sub">Use when asked "what does success look like?" or "walk me through how you'd approach this role."</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-period">Days 1–30</div>
+          <div class="timeline-heading">Learn, Listen, and Map the Landscape</div>
+          <div class="timeline-body">
+            <p style="margin-bottom:10px">Audit the current design system state. Map what exists in Figma versus what's actually in production. Spend time with Engineering, Product, and advisor-facing teams to understand workflow pain points before designing anything.</p>
+            <div class="quote">"By day 30 I want a written audit: current DS state, highest-priority gaps, and <em>three quick wins</em> I can deliver in month two."</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-period">Days 31–90</div>
+          <div class="timeline-heading">Deliver a Quick Win. Establish Governance.</div>
+          <div class="timeline-body">
+            <p style="margin-bottom:10px">Ship one tangible DS improvement Engineering can feel. Propose and align on a governance model — who reviews changes, how components are approved, how we version and document. Simultaneously, contribute designs to an active product stream to prove I can execute end-to-end, not just system-build.</p>
+            <div class="quote">"I've built governance from scratch at Plexus and Freeport. I know the process. <em>By 90 days, design system governance should have a name, an owner, and a process</em> — not just a Figma file."</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-period">Days 91–180</div>
+          <div class="timeline-heading">Drive Adoption. Propose AI Direction. Elevate the Team.</div>
+          <div class="timeline-body">
+            <p style="margin-bottom:10px">Show measurable DS adoption metrics. Present at least one concrete AI proposal grounded in what Cambridge's advisors actually need — validated with research, not theoretical. The design team should be operating on shared token-based workflows with a common vocabulary.</p>
+            <div class="quote">"The 180-day mark should feel like the point where the design system has shifted from a liability to an <em>accelerant</em>."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-teal">
+        <span class="alert-icon">🎯</span>
+        <div><strong>One-liner summary:</strong> "Success at 180 days means Cambridge's advisors are experiencing more consistent, more accessible, and more intelligent digital tools — and the design team has a system and culture that lets us build faster and better than before I arrived."</div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 7: SALARY ══ -->
+    <section class="section" id="salary">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <div>
+          <div class="section-title">Salary Positioning</div>
+          <div class="section-sub">Confident. Anchored. Not desperate.</div>
+        </div>
+      </div>
+
+      <div class="salary-bar">
+        <div class="salary-range">
+          <div>
+            <div class="salary-label">Posted Range</div>
+            <div class="salary-num">$110K – $120K</div>
+          </div>
+          <div style="text-align:right">
+            <div class="salary-label">Your Target</div>
+            <div class="salary-num" style="color:var(--teal)">$115K – $120K</div>
+          </div>
+        </div>
+        <div class="salary-track">
+          <div class="salary-fill"></div>
+          <div class="salary-target"></div>
+        </div>
+        <div class="salary-markers">
+          <span>$110K</span>
+          <span>$115K</span>
+          <span>$120K</span>
+        </div>
+        <div class="salary-target-label">Target: <strong>Top half of posted range.</strong> Justified by design systems ownership scope + production AI experience — rare combination.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Your Scripted Salary Answer</div>
+        <div class="card-q">"What are your salary expectations?"</div>
+        <div class="card-a">
+          "Based on the role's scope, I'm targeting in the <em>$115,000 to $120,000 range</em>. I'm flexible within that band depending on the full compensation picture — benefits, any performance incentives, and growth trajectory. What I'm most focused on is finding the right role, and everything I've learned about Cambridge makes this one worth that conversation."
+        </div>
+        <div class="card-note">Anchor at the top half. End on fit, not money. Never go first with a number below $115K.</div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 8: REMINDERS ══ -->
+    <section class="section" id="reminders">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <div>
+          <div class="section-title">Top Reminders</div>
+          <div class="section-sub">The three things that separate offers from polite rejections</div>
+        </div>
+      </div>
+
+      <div class="phrase-grid">
+        <div class="phrase-item">
+          <span class="phrase-icon">📊</span>
+          <div><strong>Lead with outcomes, not process.</strong> Every story ends with a number. $370K. −17% → +2%. 43%. 35%. Cambridge is results-driven.</div>
+        </div>
+        <div class="phrase-item">
+          <span class="phrase-icon">🗣️</span>
+          <div><strong>Say their language naturally.</strong> "Regulated workflows." "Design system governance." "Token-based." "Multi-stakeholder." These exact phrases are in the JD.</div>
+        </div>
+        <div class="phrase-item">
+          <span class="phrase-icon">⚖️</span>
+          <div><strong>You are evaluating them too.</strong> Posture of mutual fit — not job-seeker desperation. Your questions, your 30/90/180, your salary anchor all communicate this.</div>
+        </div>
+        <div class="phrase-item">
+          <span class="phrase-icon">🤖</span>
+          <div><strong>Show AI curiosity, not just AI experience.</strong> The JD uses the word "curiosity" deliberately. Connect your Plexus AI story to their advisor platform challenge explicitly.</div>
+        </div>
+        <div class="phrase-item">
+          <span class="phrase-icon">🏦</span>
+          <div><strong>Bridge the domain gap proactively.</strong> "At Freeport I designed SEC-regulated financial tools — cost, labor, estimation workflows. Same regulated mindset. New vocabulary."</div>
+        </div>
+        <div class="phrase-item">
+          <span class="phrase-icon">💡</span>
+          <div><strong>The memorable line.</strong> "A design system nobody uses is just a Figma file." Use it when discussing design systems. It will stick.</div>
+        </div>
+      </div>
+
+      <div class="alert alert-gold">
+        <span class="alert-icon">🎯</span>
+        <div><strong>Cambridge's core values:</strong> Integrity · Kindness · Flexibility · Commitment. If you can naturally reference "I'm drawn to values-driven cultures — integrity and kindness come through clearly in how Cambridge talks about their work" — use it. Very few candidates do this.</div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 9: LIVE CHECKLIST ══ -->
+    <section class="section" id="checklist">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <div>
+          <div class="section-title">Live Call Checklist</div>
+          <div class="section-sub">Click each box as you complete it during the call</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Before the Call</div>
+        <ul class="checklist" id="pre-checklist">
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Portfolio open in another tab: <a href="https://www.uxapex.com/portfolioa13" target="_blank" style="color:var(--teal)">uxapex.com/portfolioa13</a></span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>LinkedIn open: <a href="https://www.linkedin.com/in/kenreigh/" target="_blank" style="color:var(--teal)">linkedin.com/in/kenreigh/</a></span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Key numbers memorized: <strong>60–90%, $370K, −17%→+2%, 43%, 35%</strong></span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Quiet space, phone charged, notes ready</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Mindset set: I am evaluating them as much as they are evaluating me</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">During the Call — Topics to Hit</div>
+        <ul class="checklist" id="during-checklist">
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Opened with <strong>Tell me about yourself</strong> — hit numbers and Cambridge connection</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Design systems story told — mentioned <strong>governance + adoption</strong></span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>AI story told — connected to <strong>Cambridge advisor platform</strong></span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Freeport financial tools bridge used — SEC-regulated, cost/labor/estimation</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Gap framed as <strong>intentional portfolio targeting</strong></span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Why leaving framed as <strong>scope mismatch, not culture complaint</strong></span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Asked 3–4 questions — design system maturity first</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Salary anchored at <strong>$115K–$120K</strong></span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Asked closing question: "Is there anything you'd want me to address?"</span></li>
+          <li><div class="check-box" onclick="toggle(this)"></div><span>Confirmed next steps and timeline</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Checkbox toggle
+  function toggle(el) {
+    el.classList.toggle('checked');
+    el.textContent = el.classList.contains('checked') ? '✓' : '';
+  }
+
+  // Active nav highlighting on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('#topnav nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Sidebar link active state
+  const sideLinks = document.querySelectorAll('#sidebar .sidebar-link');
+  const allObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        sideLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          link.style.borderLeftColor = href === '#' + id ? 'var(--gold)' : 'transparent';
+          link.style.color = href === '#' + id ? 'var(--white)' : '';
+        });
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  sections.forEach(s => allObserver.observe(s));
+</script>
+
+</body>
+</html>
